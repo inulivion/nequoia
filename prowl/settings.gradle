@@ -1,0 +1,3 @@
+rootProject.name = 'nequoia-backend'
+
+include(':groom')
