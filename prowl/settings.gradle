@@ -1,3 +1,5 @@
 rootProject.name = 'nequoia-backend'
 
 include(':groom')
+include(':knead')
+include(':scritch')
