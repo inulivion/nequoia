@@ -1,5 +1,8 @@
-import { redirect } from "next/navigation";
-
 export default function Home() {
-  redirect("/workspaces");
+  return (
+    <main>
+      <h1>Nequoia</h1>
+      <a href="/auth/login">ログイン</a>
+    </main>
+  );
 }
