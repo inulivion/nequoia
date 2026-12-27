@@ -6,3 +6,8 @@ pre-commit:
       glob: "*.{ts,tsx,js,jsx,css}"
       run: pnpm prettier --write {staged_files}
       stage_fixed: true
+    - name: hiss-format
+      root: hiss/
+      glob: "*.{ts,tsx,js,jsx,css}"
+      run: pnpm prettier --write {staged_files}
+      stage_fixed: true
