@@ -8,5 +8,11 @@ export default defineConfig({
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },
-  server: { port: 3001, strictPort: true },
+  server: {
+    port: 3001,
+    strictPort: true,
+    proxy: {
+      "^/[^/]+/oauth2/": "http://localhost:8080",
+    },
+  },
 });
