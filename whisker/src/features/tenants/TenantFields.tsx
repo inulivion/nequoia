@@ -8,15 +8,19 @@ type Props = {
 export const TenantFields = ({ tenant }: Props) => {
   return (
     <>
-      <Input
-        name="name"
-        aria-label="テナント名"
-        placeholder="テナント名"
-        required
-        maxLength={255}
-        defaultValue={tenant?.name}
-        className="w-80"
-      />
+      {/* IDは作成後に変更できない */}
+      {!tenant && (
+        <Input
+          name="id"
+          aria-label="テナントID"
+          placeholder="テナントID"
+          required
+          maxLength={63}
+          pattern="[a-z0-9]([a-z0-9\-]*[a-z0-9])?"
+          title="半角英小文字、数字、ハイフンで入力してください（先頭と末尾のハイフンは不可）"
+          className="w-80"
+        />
+      )}
       <select
         name="environment"
         aria-label="環境"

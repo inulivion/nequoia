@@ -28,18 +28,16 @@ public class TenantService {
                 .orElseThrow(() -> new EntityNotFoundException("テナントが見つかりません。"));
     }
 
-    public void create(String workspaceId, String name, TenantEnv environment) {
+    public void create(String workspaceId, String id, TenantEnv environment) {
         var tenant = new Tenant();
+        tenant.setId(id);
         tenant.setWorkspace(workspaceService.findById(workspaceId));
-        tenant.setName(name);
         tenant.setEnvironment(environment);
         tenantRepository.save(tenant);
     }
 
-    public void update(String workspaceId, String id, String name, TenantEnv environment) {
-        var tenant = findById(workspaceId, id);
-        tenant.setName(name);
-        tenant.setEnvironment(environment);
+    public void update(String workspaceId, String id, TenantEnv environment) {
+        findById(workspaceId, id).setEnvironment(environment);
     }
 
     public void delete(String workspaceId, String id) {

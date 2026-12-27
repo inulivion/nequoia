@@ -18,11 +18,11 @@ export default async function TenantPage({
       <Link href={`/workspaces/${workspaceId}`} className="text-sm underline">
         ワークスペースに戻る
       </Link>
-      <h1 className="text-xl font-semibold">{tenant.name}</h1>
+      <h1 className="text-xl font-semibold">{tenant.id}</h1>
       <div className="flex justify-between">
         {/* 遷移後も入力欄が残るため、値が変わったらkeyで作り直す */}
         <ActionForm
-          key={`${tenant.name}-${tenant.environment}`}
+          key={tenant.environment}
           action={updateTenantAction.bind(null, workspaceId, tenantId)}
           submitLabel="保存"
         >
@@ -31,7 +31,7 @@ export default async function TenantPage({
         <ActionForm
           action={deleteTenantAction.bind(null, workspaceId, tenantId)}
           submitLabel="テナントを削除"
-          confirmMessage={`「${tenant.name}」を削除しますか？`}
+          confirmMessage={`「${tenant.id}」を削除しますか？`}
         />
       </div>
     </>

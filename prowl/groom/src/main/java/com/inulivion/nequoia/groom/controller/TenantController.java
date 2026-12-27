@@ -1,6 +1,7 @@
 package com.inulivion.nequoia.groom.controller;
 
-import com.inulivion.nequoia.groom.request.TenantRequest;
+import com.inulivion.nequoia.groom.request.TenantCreateRequest;
+import com.inulivion.nequoia.groom.request.TenantUpdateRequest;
 import com.inulivion.nequoia.groom.response.TenantResponse;
 import com.inulivion.nequoia.knead.service.TenantService;
 import lombok.RequiredArgsConstructor;
@@ -29,8 +30,8 @@ public class TenantController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public void createTenant(@PathVariable String workspaceId, @RequestBody @Validated TenantRequest request) {
-        tenantService.create(workspaceId, request.name(), request.environment());
+    public void createTenant(@PathVariable String workspaceId, @RequestBody @Validated TenantCreateRequest request) {
+        tenantService.create(workspaceId, request.id(), request.environment());
     }
 
     @PutMapping("/{id}")
@@ -38,8 +39,8 @@ public class TenantController {
     public void updateTenant(
             @PathVariable String workspaceId,
             @PathVariable String id,
-            @RequestBody @Validated TenantRequest request) {
-        tenantService.update(workspaceId, id, request.name(), request.environment());
+            @RequestBody @Validated TenantUpdateRequest request) {
+        tenantService.update(workspaceId, id, request.environment());
     }
 
     @DeleteMapping("/{id}")

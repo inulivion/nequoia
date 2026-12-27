@@ -58,8 +58,7 @@ export default async function WorkspacePage({
       <table className="w-full text-left">
         <thead className="text-muted-foreground border-b text-sm">
           <tr>
-            <th className="p-3 font-medium">テナント名</th>
-            <th className="p-3 font-medium">ID</th>
+            <th className="p-3 font-medium">テナントID</th>
             <th className="p-3 font-medium">環境</th>
           </tr>
         </thead>
@@ -71,10 +70,9 @@ export default async function WorkspacePage({
                   href={`/workspaces/${workspaceId}/tenants/${tenant.id}`}
                   className="underline"
                 >
-                  {tenant.name}
+                  {tenant.id}
                 </Link>
               </td>
-              <td className="p-3">{tenant.id}</td>
               <td className="p-3">{tenant.environment}</td>
             </tr>
           ))}

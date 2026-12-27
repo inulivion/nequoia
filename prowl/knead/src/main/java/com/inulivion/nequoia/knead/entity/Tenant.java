@@ -2,7 +2,6 @@ package com.inulivion.nequoia.knead.entity;
 
 import com.inulivion.nequoia.knead.enums.TenantEnv;
 import com.inulivion.nequoia.scritch.entity.AbstractBaseEntity;
-import com.inulivion.nequoia.scritch.util.IdGenerator;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -24,14 +23,4 @@ public class Tenant extends AbstractBaseEntity {
     @Enumerated(EnumType.STRING)
     @Column(name = "environment")
     private TenantEnv environment;
-
-    @Column(name = "name")
-    private String name;
-
-    @PrePersist
-    private void prePersist() {
-        if (this.id == null) {
-            this.id = IdGenerator.generateShortId(8);
-        }
-    }
 }
