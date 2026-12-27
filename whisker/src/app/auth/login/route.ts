@@ -14,7 +14,7 @@ export async function GET() {
 
   const cookieStore = await cookies();
   cookieStore.set(
-    "auth_transaction",
+    "pending_login",
     JSON.stringify({ state, nonce, codeVerifier }),
     {
       httpOnly: true, // JavaScriptからCookieにアクセスできないようにする
