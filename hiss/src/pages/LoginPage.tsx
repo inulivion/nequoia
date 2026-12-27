@@ -25,6 +25,7 @@ export const LoginPage = () => {
       });
       if (!response.ok) {
         setError("ログインに失敗しました。");
+        return;
       }
       const { redirectUri } = await response.json();
       window.location.assign(redirectUri);

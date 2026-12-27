@@ -14,8 +14,8 @@ spring:
     driver-class-name: org.postgresql.Driver
   security:
     user:
-      name: user
-      password: password
+      name: 01@smith.com
+      password: smith
     oauth2:
       authorizationserver:
         multiple-issuers-allowed: true # 複数のIssuerを許可する

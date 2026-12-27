@@ -3,25 +3,70 @@ package com.inulivion.nequoia.catflap.controller;
 
 import com.inulivion.nequoia.catflap.request.LoginRequest;
 import com.inulivion.nequoia.catflap.response.LoginResponse;
-import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import org.springframework.security.web.context.SecurityContextRepository;
+import org.springframework.security.web.savedrequest.HttpSessionRequestCache;
+import org.springframework.security.web.savedrequest.RequestCache;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/{tenantId}/oauth2")
-@RequiredArgsConstructor
 public class OAuthController {
 
-    @Value("${app.hiss-url}")
-    private String hissUrl;
+    private final AuthenticationManager authenticationManager;
+
+    private final RequestCache requestCache = new HttpSessionRequestCache();
+
+    private final SecurityContextRepository securityContextRepository = new HttpSessionSecurityContextRepository();
+
+    public OAuthController(AuthenticationConfiguration configuration) throws Exception {
+        this.authenticationManager = configuration.getAuthenticationManager();
+    }
 
     @PostMapping("/login")
-    public LoginResponse login(@PathVariable String tenantId, @RequestBody LoginRequest request) {
-        // TODO ログイン処理
+    public ResponseEntity<LoginResponse> login(
+            @PathVariable String tenantId,
+            @Valid @RequestBody LoginRequest loginRequest,
+            HttpServletRequest request,
+            HttpServletResponse response) {
+        // Spring Securityが保存したリクエストを取得
+        var savedRequest = requestCache.getRequest(request, response);
+        if (savedRequest == null) {
+            return ResponseEntity.badRequest().build();
+        }
 
-        var code = "dummy-code";
-        var redirectUri = "http://localhost:3000/auth/callback";
+        // メール・パスワード照合
+        Authentication authentication;
+        try {
+            authentication = authenticationManager.authenticate(
+                    UsernamePasswordAuthenticationToken.unauthenticated(
+                            loginRequest.email(), loginRequest.password()));
+        } catch (AuthenticationException e) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
 
-        return LoginResponse.from(code, redirectUri);
+        // セッション固定攻撃対策
+        request.changeSessionId();
+
+        // ログイン状態を保存する
+        var context = SecurityContextHolder.createEmptyContext();
+        context.setAuthentication(authentication);
+        securityContextRepository.saveContext(context, request, response);
+
+        // 元のauthorize URLを返す
+        // ブラウザが戻ると、Spring Authorization Serverが認可コードを返す
+        var redirectUrl = savedRequest.getRedirectUrl();
+        return ResponseEntity.ok(new LoginResponse(redirectUrl));
     }
 }
