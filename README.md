@@ -1,6 +1,9 @@
 # Nequoia
 
-## 子猫ぐるぐる巻き
+<p>
+  <img src="https://img.shields.io/badge/%23AuthNeko-000?style=flat" alt="#cat" />
+  <img src="https://img.shields.io/badge/%23子猫ぐるぐる巻き-000?style=flat" alt="#cat" />
+</p>
 
 個人開発アプリのログインをまとめて管理するためのIdP。
 
