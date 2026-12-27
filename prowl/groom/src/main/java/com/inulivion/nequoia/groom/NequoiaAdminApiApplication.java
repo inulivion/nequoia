@@ -9,9 +9,9 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 @ComponentScan(basePackages = "com.inulivion.nequoia")
 @EntityScan(basePackages = "com.inulivion.nequoia")
 @EnableJpaRepositories(basePackages = "com.inulivion.nequoia")
-public class NequoiaApiApplication {
+public class NequoiaAdminApiApplication {
 
     public static void main(String[] args) {
-        org.springframework.boot.SpringApplication.run(NequoiaApiApplication.class, args);
+        org.springframework.boot.SpringApplication.run(NequoiaAdminApiApplication.class, args);
     }
 }
