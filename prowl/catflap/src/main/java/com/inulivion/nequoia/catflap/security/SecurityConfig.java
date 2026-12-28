@@ -29,7 +29,9 @@ public class SecurityConfig {
     @Bean
     @Order(1)
     SecurityFilterChain authorizationServer(
-            HttpSecurity http, @Value("${app.hiss-url}") String hissUrl) throws Exception {
+            HttpSecurity http,
+            TenantSecurityContextRepository securityContextRepository,
+            @Value("${app.hiss-url}") String hissUrl) throws Exception {
         // ブラウザからのアクセスのみ
         var htmlRequest = new MediaTypeRequestMatcher(MediaType.TEXT_HTML);
         htmlRequest.setIgnoredMediaTypes(Set.of(MediaType.ALL));
@@ -40,6 +42,8 @@ public class SecurityConfig {
                     http.securityMatcher(server.getEndpointsMatcher());
                     server.oidc(Customizer.withDefaults());
                 })
+                // ログイン状態をテナントごとに読み込む
+                .securityContext((context) -> context.securityContextRepository(securityContextRepository))
                 .authorizeHttpRequests((authorize) -> authorize
                         .anyRequest().authenticated()
                 )
@@ -58,8 +62,11 @@ public class SecurityConfig {
      */
     @Bean
     @Order(2)
-    SecurityFilterChain springSecurity(HttpSecurity http) throws Exception {
+    SecurityFilterChain springSecurity(
+            HttpSecurity http, TenantSecurityContextRepository securityContextRepository) throws Exception {
         http
+                // ログイン状態をテナントごとに読み込む
+                .securityContext((context) -> context.securityContextRepository(securityContextRepository))
                 .authorizeHttpRequests((authorize) -> authorize
                         .requestMatchers(HttpMethod.POST, "/{tenantId}/oauth2/login").permitAll()
                         .anyRequest().authenticated()
@@ -82,10 +89,8 @@ public class SecurityConfig {
         @Override
         protected String determineUrlToUseForThisRequest(
                 HttpServletRequest request, HttpServletResponse response, AuthenticationException exception) {
-            // /{tenantId}/oauth2/authorize の先頭からテナントIDを取り出す
-            var tenantId = request.getRequestURI().split("/")[1];
             // {hissUrl}/{tenantId}/login を組み立てる
-            return getLoginFormUrl() + "/" + tenantId + "/login";
+            return getLoginFormUrl() + "/" + TenantPath.tenantId(request) + "/login";
         }
     }
 }

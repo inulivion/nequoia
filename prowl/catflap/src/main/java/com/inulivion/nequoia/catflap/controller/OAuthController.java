@@ -3,6 +3,7 @@ package com.inulivion.nequoia.catflap.controller;
 
 import com.inulivion.nequoia.catflap.request.LoginRequest;
 import com.inulivion.nequoia.catflap.response.LoginResponse;
+import com.inulivion.nequoia.catflap.security.TenantSecurityContextRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
@@ -14,8 +15,6 @@ import org.springframework.security.config.annotation.authentication.configurati
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
-import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.security.web.savedrequest.HttpSessionRequestCache;
 import org.springframework.security.web.savedrequest.RequestCache;
 import org.springframework.web.bind.annotation.*;
@@ -28,9 +27,12 @@ public class OAuthController {
 
     private final RequestCache requestCache = new HttpSessionRequestCache();
 
-    private final SecurityContextRepository securityContextRepository = new HttpSessionSecurityContextRepository();
+    private final TenantSecurityContextRepository securityContextRepository;
 
-    public OAuthController(AuthenticationConfiguration configuration) throws Exception {
+    public OAuthController(
+            AuthenticationConfiguration configuration,
+            TenantSecurityContextRepository securityContextRepository) throws Exception {
+        this.securityContextRepository = securityContextRepository;
         this.authenticationManager = configuration.getAuthenticationManager();
     }
 
@@ -60,7 +62,7 @@ public class OAuthController {
         // セッション固定攻撃対策
         request.changeSessionId();
 
-        // ログイン状態を保存する
+        // ログイン状態をテナントごとに保存する
         var context = SecurityContextHolder.createEmptyContext();
         context.setAuthentication(authentication);
         securityContextRepository.saveContext(context, request, response);
