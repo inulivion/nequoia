@@ -16,21 +16,6 @@ spring:
     oauth2:
       authorizationserver:
         multiple-issuers-allowed: true # 複数のIssuerを許可する
-        client:
-          oidc-client:
-            registration:
-              client-id: "oidc-client"
-              client-secret: "{noop}secret"
-              # トークンエンドポイントでクライアントの正当性を確認する
-              client-authentication-methods:
-                - "client_secret_basic" # クライアントIDとシークレットをBasic認証で送信する
-              authorization-grant-types:
-                - "authorization_code" # 認可コードを使ってトークンを取得する
-                - "refresh_token" # リフレッシュトークンを使って新しいトークンを取得する
-              redirect-uris:
-                - "http://localhost:3000/auth/callback"
-              scopes:
-                - "openid"
 app:
   hiss-url: ${LOGIN_URL:http://localhost:3001}
 auth0:
