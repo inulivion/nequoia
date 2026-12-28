@@ -47,11 +47,12 @@ public class OAuthController {
         }
 
         // メール・パスワード照合
+        var token = UsernamePasswordAuthenticationToken.unauthenticated(
+                loginRequest.email(), loginRequest.password());
+        token.setDetails(tenantId);
         Authentication authentication;
         try {
-            authentication = authenticationManager.authenticate(
-                    UsernamePasswordAuthenticationToken.unauthenticated(
-                            loginRequest.email(), loginRequest.password()));
+            authentication = authenticationManager.authenticate(token);
         } catch (AuthenticationException e) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
