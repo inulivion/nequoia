@@ -28,6 +28,10 @@ public class TenantService {
                 .orElseThrow(() -> new EntityNotFoundException("テナントが見つかりません。"));
     }
 
+    public boolean exists(String id) {
+        return tenantRepository.existsById(id);
+    }
+
     public void create(String workspaceId, String id, TenantEnv environment) {
         var tenant = new Tenant();
         tenant.setId(id);
