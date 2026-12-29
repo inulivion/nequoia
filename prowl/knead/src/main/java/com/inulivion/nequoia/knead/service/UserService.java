@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -27,6 +28,10 @@ public class UserService {
         // テナントがワークスペースに属していなければ例外になる
         var tenant = tenantService.findById(workspaceId, tenantId);
         return userRepository.findByTenantIdOrderByCreatedAt(tenant.getId());
+    }
+
+    public Optional<User> findById(UUID id) {
+        return userRepository.findById(id);
     }
 
     public Optional<UserCredential> findCredential(String tenantId, String email) {
